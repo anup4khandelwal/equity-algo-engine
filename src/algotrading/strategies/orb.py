@@ -82,7 +82,16 @@ class OpeningRangeBreakout(Strategy):
         bar_time = bar.time.time()
 
         if bar_date != self._date:
+            # An intraday trade must never ride overnight. If the previous session
+            # ended before square-off (half day, data gap), close at this open.
+            carried = self._direction if self._in_trade else None
             self._reset_day(bar_date)
+            if carried is not None:
+                if self.session_start <= bar_time < self._range_end:
+                    self._range_high = max(self._range_high, bar.high)
+                    self._range_low = min(self._range_low, bar.low)
+                self._direction = carried
+                return self._exit(bar.time, bar.open, "session_rollover")
 
         # 1. Build the opening range.
         if self.session_start <= bar_time < self._range_end:

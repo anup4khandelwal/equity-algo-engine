@@ -35,7 +35,7 @@ class TradingCalendar:
     session_close: time = time(15, 30)
 
     @classmethod
-    def from_file(cls, path: str | Path, **kwargs) -> TradingCalendar:
+    def from_file(cls, path: str | Path, **kwargs: time) -> TradingCalendar:
         return cls(holidays=load_holidays(path), **kwargs)
 
     def is_trading_day(self, day: date) -> bool:

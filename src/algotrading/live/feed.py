@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
+from typing import Any
 
 from algotrading.strategies.base import Bar
 
@@ -53,7 +54,7 @@ class KiteTickerFeed:
         ticker = KiteTicker(self.api_key, self.access_token)
         self._ticker = ticker
 
-        def on_connect(ws, response):  # noqa: ANN001, ARG001
+        def on_connect(ws: Any, response: Any) -> None:  # noqa: ARG001
             ws.subscribe(self.instrument_tokens)
             ws.set_mode(ws.MODE_FULL, self.instrument_tokens)
 

@@ -38,7 +38,9 @@ class VWAPReversion(Strategy):
         self._direction = None
 
     def generate_signal(self, bar: Bar) -> Signal | None:
+        carried: Side | None = None
         if bar.time.date() != self._date:
+            carried = self._direction
             self._reset_day(bar.time.date())
 
         typical = (bar.high + bar.low + bar.close) / 3.0
@@ -46,6 +48,18 @@ class VWAPReversion(Strategy):
         self._cum_pv += typical * volume
         self._cum_vol += volume
         vwap = self._cum_pv / self._cum_vol if self._cum_vol > 0 else bar.close
+
+        if carried is not None:
+            # Intraday only: a position left open by a short session closes at this open.
+            closing = Side.SELL if carried is Side.BUY else Side.BUY
+            return Signal(
+                bar.time,
+                self.instrument_token,
+                SignalType.EXIT,
+                closing,
+                bar.open,
+                "session_rollover",
+            )
 
         if self._direction is None:
             if bar.close < vwap * (1 - self.band):

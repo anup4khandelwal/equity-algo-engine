@@ -11,6 +11,7 @@ import json
 import logging
 import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from typing import Protocol
 
 logger = logging.getLogger("algotrading.notifier")
@@ -40,7 +41,9 @@ class TelegramNotifier:
     ``sender`` defaults to a urllib-based HTTP call but is injectable for tests.
     """
 
-    def __init__(self, token: str, chat_id: str, sender=_http_send) -> None:
+    def __init__(
+        self, token: str, chat_id: str, sender: Callable[[str, str, str], None] = _http_send
+    ) -> None:
         self._token = token
         self._chat_id = chat_id
         self._send = sender

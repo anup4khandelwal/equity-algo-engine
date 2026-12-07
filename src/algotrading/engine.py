@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from datetime import datetime
 
 from algotrading.backtest.costs import Product
 from algotrading.execution.gateway import (
@@ -85,7 +86,7 @@ class _OrderRouter:
                 return qty
         return max(1, int(self.config.capital // price))
 
-    def execute(self, order: Order, when) -> None:
+    def execute(self, order: Order, when: datetime | None) -> None:
         fill = self.gateway.place_order(order, now=when)
         if fill.status is OrderStatus.FILLED:
             self.portfolio.apply_fill(fill)

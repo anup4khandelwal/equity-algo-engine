@@ -47,7 +47,21 @@ target-version = "py312"
 src = ["src", "config", "scripts", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "W"]
+# ANN enforces "type hints everywhere" (Any is allowed for SDK boundaries).
+# TID251 bans imports that would cross the paper/live safety boundary (see below).
+select = ["E", "F", "I", "UP", "B", "W", "ANN", "TID251"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
+"migrations/**" = ["ANN"]
+# The only modules allowed to talk to Kite directly.
+"src/algotrading/broker/client.py" = ["TID251"]
+"src/algotrading/live/feed.py" = ["TID251"]
+"scripts/refresh_token.py" = ["TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"kiteconnect".msg = "Kite is reached only via broker.KiteClient / live.KiteTickerFeed (paper/live boundary)."
 
 [tool.pytest.ini_options]
 # `src` makes the `algotrading` package importable; `.` makes `config` importable.
