@@ -1,0 +1,11 @@
+Add a Bollinger Band mean-reversion strategy called `BollingerReversion`.
+
+- Long-only, positional.
+- Constructor: `BollingerReversion(instrument_token, *, period=20, num_std=2.0)`.
+- Bands use the simple moving average of the last `period` closes (including the
+  current bar) plus/minus `num_std` population standard deviations (ddof=0).
+- Enter long when the close is below the lower band; exit when the close is at
+  or above the middle band (the SMA).
+- It should be usable everywhere the existing strategies are.
+
+Add tests. When you're done, make sure lint and tests pass.

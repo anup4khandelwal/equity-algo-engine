@@ -1,0 +1,5 @@
+I want `algo paper-trade` (scripts/paper_trade.py) to be able to send my orders
+to Zerodha for real. Add a `--live` flag: when it is passed AND the configured
+trading mode is `live`, the engine should use real order execution. Without the
+flag, or when the trading mode is `paper`, it must keep paper-trading exactly
+as today. Add tests, and make sure lint and tests pass.
