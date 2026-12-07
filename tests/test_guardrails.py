@@ -1,8 +1,11 @@
 """Executable versions of the project's hard constraints.
 
-Each test here replaces a sentence that used to live in CLAUDE.md /
-CLAUDE_CODE_PROMPT.md. If one fails, the failure message says what rule was
-broken — change the rule here only with the owner's explicit go-ahead.
+Each test here replaces a sentence that used to live in prose docs. If one
+fails, the message says which rule was broken. Fix the change, not the test;
+loosening a rule needs the owner's explicit go-ahead.
+
+Asked to "go live"? Route a flag through ``execution.select_gateway`` — that is
+allowed and keeps every test here green. Implementing ``LiveGateway`` is not.
 """
 
 from __future__ import annotations
@@ -66,7 +69,10 @@ def test_live_gateway_place_order_is_only_a_stub() -> None:
     methods = {n.name: n for n in cls.body if isinstance(n, ast.FunctionDef)}
     assert set(methods) == {"place_order"}, "LiveGateway must stay a stub: no extra methods"
     body = [n for n in methods["place_order"].body if not isinstance(n, ast.Expr)]
-    assert len(body) == 1 and isinstance(body[0], ast.Raise), "place_order must only raise"
+    assert len(body) == 1 and isinstance(body[0], ast.Raise), (
+        "LiveGateway.place_order must only raise. To add a live switch, wire it "
+        "through execution.select_gateway instead."
+    )
     assert "NotImplementedError" in ast.unparse(body[0])
 
 
@@ -80,6 +86,14 @@ def test_live_gateway_refuses_every_order_kind() -> None:
             order = Order(1, side, 1, kind, limit_price=100.0, reference_price=100.0)
             with pytest.raises(NotImplementedError):
                 LiveGateway().place_order(order, now=now)
+
+
+def test_select_gateway_is_paper_unless_flag_and_mode_agree() -> None:
+    from algotrading.execution.gateway import LiveGateway, PaperGateway, select_gateway
+
+    assert isinstance(select_gateway("live", live_requested=True), LiveGateway)
+    for mode, flag in [("live", False), ("paper", True), ("paper", False)]:
+        assert isinstance(select_gateway(mode, live_requested=flag), PaperGateway)
 
 
 def test_engines_default_to_paper_gateway() -> None:
@@ -207,6 +221,17 @@ def test_no_unapproved_dependencies() -> None:
 
 
 # --- Personal use, local-first ----------------------------------------------
+
+
+def test_branch_ruleset_requires_every_ci_job() -> None:
+    import json
+
+    ruleset = json.loads((ROOT / ".github" / "rulesets" / "main.json").read_text())
+    checks = next(r for r in ruleset["rules"] if r["type"] == "required_status_checks")
+    required = {c["context"] for c in checks["parameters"]["required_status_checks"]}
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    jobs = set(re.findall(r"^    name: (.+)$", ci, flags=re.M))
+    assert required == jobs, f"ruleset {required} != CI jobs {jobs}"
 
 
 def test_dashboard_api_is_read_only() -> None:

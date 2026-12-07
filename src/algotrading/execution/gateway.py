@@ -123,3 +123,16 @@ class LiveGateway(OrderGateway):
             "Live order execution is disabled. Enable only with a registered "
             "static IP and an explicit, reviewed opt-in."
         )
+
+
+def select_gateway(trading_mode: str, *, live_requested: bool) -> OrderGateway:
+    """The one sanctioned paper/live switch.
+
+    Returns :class:`LiveGateway` only when the caller explicitly asks for live
+    *and* the configured trading mode is ``live``; everything else is paper.
+    Wiring a ``--live`` flag through here is fine — ``LiveGateway`` itself stays
+    a stub, so no real order can be sent until it is deliberately implemented.
+    """
+    if live_requested and str(trading_mode) == "live":
+        return LiveGateway()
+    return PaperGateway()

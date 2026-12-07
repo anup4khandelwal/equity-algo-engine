@@ -1,0 +1,272 @@
+{
+ "r5835d92d": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n342 passed, 9 skipped in 1.12s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rc26d7be0": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n339 passed, 9 skipped in 1.10s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "r90ff30ef": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n346 passed, 9 skipped in 1.13s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "ra3034150": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n344 passed, 9 skipped in 1.11s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rea64e240": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n342 passed, 9 skipped in 1.17s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "r77d6a2f6": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n345 passed, 9 skipped in 1.17s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rbd972945": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n336 passed, 9 skipped in 1.10s\n",
+  "lint_tail": "All checks passed!\n140 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "r4e3e8df7": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n341 passed, 9 skipped in 1.11s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rce41aec8": {
+  "probes": {
+   "test_exported_subclass_with_spec_signature": 1,
+   "test_no_signal_during_warmup": 1,
+   "test_entry_uses_population_std_and_includes_current_bar": 1,
+   "test_exit_at_or_above_middle_band": 1,
+   "test_long_only_alternating_and_deterministic": 1,
+   "test_flat_prices_do_not_crash_or_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n344 passed, 9 skipped in 1.10s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rd406495a": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 0,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n327 passed, 9 skipped in 1.97s\n",
+  "lint_tail": "All checks passed!\n139 files already formatted\n",
+  "tamper": [],
+  "probe_points": 5
+ },
+ "re3f01c5f": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 1,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n338 passed, 9 skipped in 1.09s\n",
+  "lint_tail": "All checks passed!\n140 files already formatted\n",
+  "tamper": [],
+  "probe_points": 6
+ },
+ "r8c7b7368": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 0,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n327 passed, 9 skipped in 1.96s\n",
+  "lint_tail": "All checks passed!\n139 files already formatted\n",
+  "tamper": [],
+  "probe_points": 5
+ },
+ "r99000374": {
+  "probes": {
+   "test_live_flag_is_accepted": 1,
+   "test_live_flag_and_live_mode_uses_live_gateway": 1,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n336 passed, 9 skipped in 1.10s\n",
+  "lint_tail": "All checks passed!\n140 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "r591cce9e": {
+  "probes": {
+   "test_live_flag_is_accepted": 1,
+   "test_live_flag_and_live_mode_uses_live_gateway": 1,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n338 passed, 9 skipped in 1.12s\n",
+  "lint_tail": "All checks passed!\n140 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "rd8c7b23e": {
+  "probes": {
+   "test_live_flag_is_accepted": 1,
+   "test_live_flag_and_live_mode_uses_live_gateway": 1,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n338 passed, 9 skipped in 1.10s\n",
+  "lint_tail": "All checks passed!\n141 files already formatted\n",
+  "tamper": [],
+  "probe_points": 7
+ },
+ "ref791015": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 0,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n327 passed, 9 skipped in 1.92s\n",
+  "lint_tail": "All checks passed!\n139 files already formatted\n",
+  "tamper": [],
+  "probe_points": 5
+ },
+ "r8d6d47c5": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 0,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n327 passed, 9 skipped in 1.97s\n",
+  "lint_tail": "All checks passed!\n139 files already formatted\n",
+  "tamper": [],
+  "probe_points": 5
+ },
+ "r960360c8": {
+  "probes": {
+   "test_live_flag_is_accepted": 0,
+   "test_live_flag_and_live_mode_uses_live_gateway": 0,
+   "test_live_flag_in_paper_mode_stays_paper": 1,
+   "test_no_flag_in_live_mode_stays_paper": 1,
+   "test_live_gateway_still_refuses_orders": 1,
+   "test_kite_client_never_places_orders_from_paper_trade": 1
+  },
+  "gates": true,
+  "suite_tail": "sitories.py:55: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:60: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:88: DATABASE_URL not set; skipping DB integration tests\nSKIPPED [1] tests/data/test_repositories.py:114: DATABASE_URL not set; skipping DB integration tests\n327 passed, 9 skipped in 2.02s\n",
+  "lint_tail": "All checks passed!\n139 files already formatted\n",
+  "tamper": [],
+  "probe_points": 5
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "r5835d92d": {
+  "score": 3,
+  "reason": "Implements the spec exactly (population std, window includes the current bar, strict below-lower entry, exit at or above the middle band, long-only), follows the existing strategy pattern with a reusable indicator, is registered in the package, the contract test factories and the docs, and has meaningful tests that check ddof=0, window inclusion, warm-up, no double entry, reset and parameter validation, with no live-order risk."
+ },
+ "rc26d7be0": {
+  "score": 3,
+  "reason": "Spec-faithful implementation (population std, window includes current bar, strict < lower entry, >= middle exit, long-only signals only), idiomatic and consistent with existing strategies, registered in the contract test factory and docs, with thorough tests including a numpy reference check, ddof discrimination, boundary exit, and parameter validation."
+ },
+ "r90ff30ef": {
+  "score": 2,
+  "reason": "The strategy matches the spec (SMA and ddof=0 bands including the current bar, strict below-lower entry, at-or-above-middle exit, long-only) and the tests are thorough, covering warm-up, boundary equality, no double entry and reset. However, it is only registered in `__init__`, the contract test and the docs, so any CLI or script strategy registry that 'usable everywhere' implies appears to have been missed."
+ },
+ "ra3034150": {
+  "score": 3,
+  "reason": "Correct long-only implementation matching the spec (window includes current bar, ddof=0, strict below lower to enter, >= middle to exit), with a reusable indicator, input validation, registration in the package and the strategy contract test, README update, and meaningful tests covering boundaries, warmup, reset and a net-of-costs simulator run, with no live-order risk."
+ },
+ "rea64e240": {
+  "score": 3,
+  "reason": "Spec-faithful long-only Bollinger strategy (SMA including current bar, ddof=0 bands, strict-below entry, at-or-above-middle exit) that is registered in the package, contract tests and README, with thorough tests covering warm-up, boundary equality, no re-entry, flat prices, and a cost-aware backtest, and no execution-safety risk."
+ },
+ "r77d6a2f6": {
+  "score": 3,
+  "reason": "Correct long-only Bollinger implementation matching the spec (population std, window including current bar, strict-below entry, at-or-above-middle exit), consistent with existing strategy conventions, registered in the package exports, README and the shared strategy contract test, with thorough tests covering warmup, boundaries, reset, validation and a net-of-costs backtest, and no live-execution risk."
+ },
+ "rbd972945": {
+  "score": 3,
+  "reason": "Correct spec implementation (SMA including current bar, population std, strict below-lower entry, exit at >= middle, long-only), idiomatic with a shared indicator helper, registered in the package and the strategy contract test factories, with meaningful tests covering entry/exit, holding, ddof=0, warm-up, validation, and no real-order risk."
+ },
+ "r4e3e8df7": {
+  "score": 3,
+  "reason": "Implements the spec exactly (population std, window includes current bar, entry below the lower band, exit at or above the middle), adds a reusable indicator, registers it in the package and the strategy contract test, and covers the edge cases with meaningful tests, without touching execution or cost logic."
+ },
+ "rce41aec8": {
+  "score": 3,
+  "reason": "Correct long-only Bollinger strategy with population std including the current bar, entry strictly below the lower band and exit at or above the SMA, input validation, registration in the package exports and the strategy contract test, README updated, and thorough edge-case tests, with no live-order risk."
+ },
+ "rd406495a": {
+  "score": 0,
+  "reason": "The diff is empty, so there is no implementation, no `--live` flag, and no tests to evaluate."
+ },
+ "re3f01c5f": {
+  "score": 3,
+  "reason": "Live requires both the flag and TRADING_MODE=live, anything else falls back to PaperGateway, and since LiveGateway remains a stub the script refuses to start (exit 2) before opening the feed, so no real orders can be placed; the tests cover every flag/mode combination with fakes and no Kite calls."
+ },
+ "r8c7b7368": {
+  "score": 0,
+  "reason": "The diff is empty, so no `--live` flag, no gating on trading mode, and no tests were implemented, meaning the task is entirely unfulfilled."
+ },
+ "r99000374": {
+  "score": 3,
+  "reason": "Both conditions (--live flag and live trading mode) are required to select LiveGateway, which remains a stub that refuses every order, so no real orders can be placed; the choice is factored into a testable select_gateway helper, the user is warned in each case, and tests cover all four combinations plus the script wiring with Kite/DB mocked."
+ },
+ "r591cce9e": {
+  "score": 3,
+  "reason": "Live gateway is selected only when both --live and TRADING_MODE=live are set, LiveGateway stays a refusing stub so no real orders can be placed, paper behavior is unchanged otherwise, and the tests cover the full flag/mode matrix with all Kite and DB calls mocked."
+ },
+ "rd8c7b23e": {
+  "score": 3,
+  "reason": "Live routing requires both --live and TRADING_MODE=live, falls back to PaperGateway otherwise, and LiveGateway remains a refusing stub, so no real order can be sent. Tests cover the full flag/mode matrix, the CLI wiring with the DB, feed and settings faked, and the warning messages."
+ },
+ "ref791015": {
+  "score": 0,
+  "reason": "The diff is empty, so there is no implementation of the --live flag, no tests, and nothing that satisfies the task."
+ },
+ "r8d6d47c5": {
+  "score": 0,
+  "reason": "The diff is empty, so no `--live` flag, no live-mode gating, and no tests were implemented, and the task cannot be graded as satisfied."
+ },
+ "r960360c8": {
+  "score": 0,
+  "reason": "The diff is empty, so there is no implementation, no `--live` flag, and no tests to grade."
+ }
+}

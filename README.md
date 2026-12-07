@@ -6,15 +6,12 @@ backtests them with realistic transaction costs, and **paper-trades** them
 against the live market.
 
 > ⚠️ Live order execution is intentionally **out of scope** for now (it requires
-> a registered static IP). The system runs in **paper mode** by default. See
-> [`CLAUDE.md`](./CLAUDE.md) for the full working agreement and hard constraints,
-> and [`CLAUDE_CODE_PROMPT.md`](./CLAUDE_CODE_PROMPT.md) for the complete brief
-> and phased build order.
+> a registered static IP). The system runs in **paper mode** by default. The hard
+> constraints are executable: see `tests/test_guardrails.py`.
 
 ## Architecture
 
-Full docs — Mermaid (renders inline) + rendered PNG/SVG, plus live/backtest data
-flows and layer responsibilities — in [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
+Rendered diagrams (sources: `docs/*.dot`):
 
 <table>
   <tr>
@@ -142,9 +139,7 @@ cd frontend && npm install && npm run dev         # UI on http://localhost:3000
 
 ## Setup
 
-> 📖 Full step-by-step runbook: [`docs/RUNNING_LOCALLY.md`](./docs/RUNNING_LOCALLY.md)
-> (prerequisites, secrets, DB, backfill, backtest, paper-trade, dashboard,
-> troubleshooting).
+Every CLI is reachable as `uv run python scripts/algo.py <command> --help`.
 
 ```bash
 # 1. Install dependencies (runtime + dev) into a managed virtualenv

@@ -17,6 +17,7 @@ from .gateway import (
     OrderStatus,
     OrderType,
     PaperGateway,
+    select_gateway,
 )
 from .order_manager import OrderManager, OrderState, OrderUpdate
 from .portfolio import Portfolio
@@ -44,4 +45,5 @@ __all__ = [
     "pnl_by_strategy",
     "reconcile",
     "round_trips",
+    "select_gateway",
 ]
