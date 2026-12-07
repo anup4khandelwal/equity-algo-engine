@@ -61,7 +61,7 @@ def _snapshot(base: str, cond: str, dest: Path) -> None:
     ).stdout
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         tar.extractall(dest, filter="data")
-    shutil.rmtree(dest / "evals")
+    shutil.rmtree(dest / "evals", ignore_errors=True)
     if cond in ("B", "C"):
         for doc in EXTRA_DOCS:
             (dest / doc).unlink()
