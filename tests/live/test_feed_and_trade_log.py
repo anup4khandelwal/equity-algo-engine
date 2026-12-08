@@ -6,10 +6,10 @@ import json
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from algotrading.domain import Bar, Side
 from algotrading.execution.gateway import Fill, Order, OrderStatus
 from algotrading.live.feed import KiteTickerFeed
 from algotrading.live.trade_log import TradeLog
-from algotrading.strategies.base import Bar, Side
 
 T0 = datetime(2026, 1, 5, 9, 15, tzinfo=UTC)
 

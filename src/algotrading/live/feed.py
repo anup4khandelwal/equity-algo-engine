@@ -12,7 +12,7 @@ from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from typing import Any
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 from .bars import BarBuilder
 

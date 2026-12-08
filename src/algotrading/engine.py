@@ -18,7 +18,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from algotrading.backtest.costs import Product
+from algotrading.costs import Product
+from algotrading.domain import Bar, Position, Side, Signal, SignalType
 from algotrading.execution.gateway import (
     Fill,
     Order,
@@ -33,7 +34,7 @@ from algotrading.live.trade_log import TradeLog
 from algotrading.risk.manager import RiskManager
 from algotrading.risk.sizing import atr_position_size, average_true_range
 from algotrading.risk.stops import ProtectiveStops, StopConfig
-from algotrading.strategies.base import Bar, Position, Side, Signal, SignalType, Strategy
+from algotrading.strategies.base import Strategy
 
 
 @dataclass

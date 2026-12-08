@@ -15,8 +15,8 @@ pytest.importorskip("fastapi")
 
 from algotrading.api.app import create_app  # noqa: E402
 from algotrading.api.service import DashboardState  # noqa: E402
+from algotrading.domain import Position, Side  # noqa: E402
 from algotrading.execution.portfolio import Portfolio  # noqa: E402
-from algotrading.strategies.base import Position, Side  # noqa: E402
 
 NOW = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from algotrading.strategies.base import Bar, Side, SignalType
+from algotrading.domain import Bar, Side, SignalType
 from algotrading.strategies.features import FeatureExtractor
 from algotrading.strategies.ml_strategy import MLStrategy, Scorer
 

@@ -13,13 +13,14 @@ volume-participation cap.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from algotrading.strategies.base import Bar, Position, Side, Signal, SignalType, Strategy
+from algotrading.costs import DEFAULT_SLIPPAGE_BPS, CostConfig, Product, charges_for_fill
+from algotrading.domain import Bar, Position, Side, Signal, SignalType
+from algotrading.strategies.base import Strategy
 
-from .costs import CostConfig, Product, charges_for_fill
 from .execution_model import ExecutionModel
 
 
@@ -29,7 +30,7 @@ class BacktestConfig:
 
     initial_capital: float = 100_000.0
     product: Product = Product.INTRADAY
-    slippage_bps: float = 1.0
+    slippage_bps: float = DEFAULT_SLIPPAGE_BPS
     # Position sizing: explicit `quantity` wins; otherwise size by notional.
     quantity: int | None = None
     capital_per_trade: float | None = None
@@ -263,8 +264,3 @@ def _run_with_model(strategy: Strategy, bars: list[Bar], cfg: BacktestConfig) ->
         initial_capital=cfg.initial_capital,
         final_equity=final_equity,
     )
-
-
-def equity_values(result: BacktestResult) -> Sequence[float]:
-    """Convenience: just the equity numbers from a result."""
-    return [value for _, value in result.equity_curve]

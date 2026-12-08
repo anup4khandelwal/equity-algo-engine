@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 from algotrading.strategies.regime import (
     Regime,
     RegimeDetector,

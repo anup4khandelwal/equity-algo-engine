@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from algotrading.strategies.base import Bar, SignalType
+from algotrading.domain import Bar, SignalType
 from algotrading.strategies.ma_crossover import MovingAverageCrossover
 from algotrading.strategies.rsi2 import RSI2
 from algotrading.strategies.supertrend import Supertrend

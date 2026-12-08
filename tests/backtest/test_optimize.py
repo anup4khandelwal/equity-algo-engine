@@ -10,7 +10,7 @@ from algotrading.backtest.optimize import (
     walk_forward,
 )
 from algotrading.backtest.simulator import BacktestConfig
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 from algotrading.strategies.orb import OpeningRangeBreakout
 
 TOKEN = 1

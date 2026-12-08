@@ -6,7 +6,8 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from algotrading.strategies.base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+from algotrading.strategies.base import Strategy
 from algotrading.strategies.ensemble import EnsembleStrategy, Member
 from algotrading.strategies.regime import Regime
 

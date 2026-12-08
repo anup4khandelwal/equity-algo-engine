@@ -11,9 +11,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from algotrading.domain import Bar
 from algotrading.risk.sizing import return_volatility
 
-from .base import Bar
 from .indicators import rsi, sma
 from .regime import adx
 

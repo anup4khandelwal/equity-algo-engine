@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
+from algotrading.domain import Side
 from algotrading.execution.analytics import (
     FillEvent,
     event_from_fill,
@@ -13,7 +14,6 @@ from algotrading.execution.analytics import (
     round_trips,
 )
 from algotrading.execution.gateway import Fill, Order, OrderStatus
-from algotrading.strategies.base import Side
 
 T0 = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 

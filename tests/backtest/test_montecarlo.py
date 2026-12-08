@@ -10,7 +10,7 @@ from algotrading.backtest.montecarlo import (
     monte_carlo,
 )
 from algotrading.backtest.simulator import BacktestResult, Trade
-from algotrading.strategies.base import Side
+from algotrading.domain import Side
 
 
 def test_percentile_interpolates() -> None:

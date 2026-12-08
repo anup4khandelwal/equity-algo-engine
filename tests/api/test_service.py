@@ -14,9 +14,9 @@ from algotrading.api.service import (
     strategy_attribution,
     trades_view,
 )
+from algotrading.domain import Position, Side
 from algotrading.execution.gateway import Fill, Order, OrderStatus
 from algotrading.execution.portfolio import Portfolio
-from algotrading.strategies.base import Position, Side
 
 NOW = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 
@@ -112,7 +112,7 @@ def test_candles_and_regime_views() -> None:
     from datetime import timedelta
 
     from algotrading.api.service import DashboardState, candles_view, regime_view
-    from algotrading.strategies.base import Bar
+    from algotrading.domain import Bar
 
     start = NOW
     bars = [

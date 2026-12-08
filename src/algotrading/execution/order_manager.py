@@ -15,6 +15,7 @@ with the returned id, and feeds Kite's order updates into
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import datetime
@@ -24,6 +25,9 @@ from .gateway import Fill, Order, OrderStatus
 
 # Charge estimator: (side, price, quantity, product) -> total charges.
 ChargeFn = Callable[..., float]
+
+
+logger = logging.getLogger(__name__)
 
 
 class OrderState(StrEnum):
@@ -57,7 +61,7 @@ class _Managed:
     order: Order
     state: OrderState
     filled: int = 0
-    avg_price: float = 0.0
+    filled_value: float = 0.0  # sum of qty * price over fills so far
 
 
 class OrderManager:
@@ -87,17 +91,27 @@ class OrderManager:
         if managed is None:
             return None  # unknown order — ignore
 
-        managed.state = update.status
-        new_qty = update.filled_quantity - managed.filled
+        # Terminal states are absorbing: a late/out-of-order update can't reopen.
+        if managed.state not in _TERMINAL:
+            managed.state = update.status
+        cumulative = update.filled_quantity
+        if cumulative > managed.order.quantity:
+            logger.warning(
+                "order %s: broker reports %d filled of %d; clamping (run reconcile)",
+                update.order_id,
+                cumulative,
+                managed.order.quantity,
+            )
+            cumulative = managed.order.quantity
+        new_qty = cumulative - managed.filled
         if new_qty <= 0:
             return None  # status change with no new fill (ack / reject / cancel)
 
         # Marginal price of just this leg, backed out of the cumulative VWAP.
-        marginal = (
-            update.filled_quantity * update.average_price - managed.filled * managed.avg_price
-        ) / new_qty
-        managed.filled = update.filled_quantity
-        managed.avg_price = update.average_price
+        value = cumulative * update.average_price
+        marginal = (value - managed.filled_value) / new_qty
+        managed.filled = cumulative
+        managed.filled_value = value
 
         order = managed.order
         charges = (
@@ -124,12 +138,10 @@ class OrderManager:
 
     def net_positions(self) -> dict[int, int]:
         """Signed net quantity per instrument from filled orders (+ long, - short)."""
-        from algotrading.strategies.base import Side
+        from algotrading.domain import Side
 
         positions: dict[int, int] = {}
         for managed in self._orders.values():
-            if managed.filled <= 0:
-                continue
             token = managed.order.instrument_token
             sign = 1 if managed.order.side is Side.BUY else -1
             positions[token] = positions.get(token, 0) + sign * managed.filled

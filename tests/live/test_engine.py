@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from algotrading.domain import Bar, Side, Signal, SignalType
 from algotrading.engine import EngineConfig, PaperTradingEngine
 from algotrading.execution.portfolio import Portfolio
 from algotrading.risk.manager import RiskLimits, RiskManager
-from algotrading.strategies.base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.strategies.base import Strategy
 
 
 class ScriptedStrategy(Strategy):

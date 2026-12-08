@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 from .regime import Regime, RegimeDetector
 
 

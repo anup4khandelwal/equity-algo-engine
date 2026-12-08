@@ -14,8 +14,14 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from enum import StrEnum
 
-from algotrading.backtest.costs import CostConfig, Product, charges_for_fill
-from algotrading.strategies.base import Side
+from algotrading.costs import (
+    DEFAULT_COSTS,
+    DEFAULT_SLIPPAGE_BPS,
+    CostConfig,
+    Product,
+    charges_for_fill,
+)
+from algotrading.domain import Side
 
 
 class OrderType(StrEnum):
@@ -47,6 +53,14 @@ class Order:
     tag: str = ""
     reason: str = ""
 
+    def __post_init__(self) -> None:
+        if self.quantity <= 0:
+            raise ValueError(f"order quantity must be positive, got {self.quantity}")
+        if (self.order_type is OrderType.LIMIT) != (self.limit_price is not None):
+            raise ValueError("limit_price is required for LIMIT orders and forbidden otherwise")
+        if self.limit_price is not None and self.limit_price <= 0:
+            raise ValueError("limit_price must be positive")
+
 
 @dataclass(frozen=True)
 class Fill:
@@ -60,6 +74,13 @@ class Fill:
     charges: float
     message: str = ""
 
+    def __post_init__(self) -> None:
+        if self.status is OrderStatus.FILLED:
+            if self.quantity <= 0 or self.fill_price <= 0 or self.charges < 0:
+                raise ValueError(f"a FILLED fill needs quantity, price > 0: {self}")
+        elif self.quantity or self.fill_price or self.charges:
+            raise ValueError(f"a {self.status} fill carries no quantity, price or charges")
+
 
 class OrderGateway(ABC):
     """Abstract order execution interface."""
@@ -72,9 +93,11 @@ class OrderGateway(ABC):
 class PaperGateway(OrderGateway):
     """Simulates fills against the last/reference price — no real orders."""
 
-    def __init__(self, slippage_bps: float = 1.0, cost_config: CostConfig | None = None) -> None:
+    def __init__(
+        self, slippage_bps: float = DEFAULT_SLIPPAGE_BPS, cost_config: CostConfig = DEFAULT_COSTS
+    ) -> None:
         self.slippage_bps = slippage_bps
-        self.cost_config = cost_config or CostConfig()
+        self.cost_config = cost_config
 
     def _slip(self, price: float, side: Side) -> float:
         factor = self.slippage_bps / 10_000.0
@@ -90,8 +113,7 @@ class PaperGateway(OrderGateway):
             return self._filled(order, when, fill_price)
 
         # LIMIT: fill only if the reference price has reached the limit.
-        if order.limit_price is None:
-            return self._rejected(order, when, "limit order without limit price")
+        assert order.limit_price is not None  # guaranteed by Order.__post_init__
         ref = order.reference_price
         crossed = ref is not None and (
             (order.side is Side.BUY and ref <= order.limit_price)

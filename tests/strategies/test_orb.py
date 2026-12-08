@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from algotrading.strategies.base import Bar, SignalType
+from algotrading.domain import Bar, SignalType
 from algotrading.strategies.orb import OpeningRangeBreakout
 
 TOKEN = 1

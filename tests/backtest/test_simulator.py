@@ -11,7 +11,8 @@ from datetime import datetime
 import pytest
 
 from algotrading.backtest.simulator import BacktestConfig, run
-from algotrading.strategies.base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+from algotrading.strategies.base import Strategy
 
 
 class ScriptedStrategy(Strategy):

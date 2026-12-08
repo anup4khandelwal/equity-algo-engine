@@ -9,9 +9,9 @@ uv run ruff check . && uv run ruff format --check .
 uv run pytest
 ```
 
-The hard rules are executable: `tests/test_guardrails.py`,
-`tests/strategies/test_strategy_contract.py`, `tests/conftest.py` (no network)
-and the ruff config. Never weaken them to make a change pass — ask the owner.
+The hard rules are executable: `tests/` (guardrails, architecture, strategy
+contract, backtest/live parity, golden backtests, no network), the ruff config,
+and `tools/mutate.py` in CI. Never weaken them to make a change pass — ask the owner.
 
 ## Judgment calls the checks can't make
 

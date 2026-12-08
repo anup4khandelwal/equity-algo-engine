@@ -8,7 +8,7 @@ import pytest
 
 from algotrading.backtest.metrics import compute_metrics
 from algotrading.backtest.rotation import RotationConfig, build_panel, run_rotation
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 
 def _series(token: int, closes: list[float]) -> list[Bar]:

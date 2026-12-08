@@ -8,9 +8,10 @@ import pytest
 
 from algotrading.backtest.metrics import compute_metrics
 from algotrading.backtest.replay import replay
+from algotrading.domain import Bar, Side, Signal, SignalType
 from algotrading.engine import EngineConfig, MultiStrategyEngine
 from algotrading.risk.manager import RiskLimits, RiskManager
-from algotrading.strategies.base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.strategies.base import Strategy
 
 
 class ScriptedStrategy(Strategy):

@@ -6,8 +6,8 @@ from datetime import datetime, timedelta
 
 import numpy as np
 
+from algotrading.domain import Bar
 from algotrading.ml.dataset import build_dataset
-from algotrading.strategies.base import Bar
 from algotrading.strategies.features import FEATURE_NAMES, FeatureExtractor
 
 TOKEN = 1

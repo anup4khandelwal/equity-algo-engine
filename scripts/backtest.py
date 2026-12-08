@@ -24,15 +24,15 @@ _ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_ROOT / "src"))
 sys.path.insert(0, str(_ROOT))
 
-from algotrading.backtest.costs import CostConfig, Product  # noqa: E402
 from algotrading.backtest.metrics import compute_metrics  # noqa: E402
 from algotrading.backtest.simulator import BacktestConfig, run  # noqa: E402
+from algotrading.costs import CostConfig, Product  # noqa: E402
 from algotrading.data.db import session_scope  # noqa: E402
 from algotrading.data.repositories import (  # noqa: E402
     InstrumentRepository,
     OHLCRepository,
 )
-from algotrading.strategies.base import Bar  # noqa: E402
+from algotrading.domain import Bar  # noqa: E402
 from algotrading.strategies.orb import OpeningRangeBreakout  # noqa: E402
 
 

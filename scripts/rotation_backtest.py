@@ -27,7 +27,7 @@ from algotrading.backtest.metrics import compute_metrics  # noqa: E402
 from algotrading.backtest.rotation import RotationConfig, build_panel, run_rotation  # noqa: E402
 from algotrading.data.db import session_scope  # noqa: E402
 from algotrading.data.repositories import InstrumentRepository, OHLCRepository  # noqa: E402
-from algotrading.strategies.base import Bar  # noqa: E402
+from algotrading.domain import Bar  # noqa: E402
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:

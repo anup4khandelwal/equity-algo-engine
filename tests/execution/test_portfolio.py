@@ -6,9 +6,9 @@ from datetime import UTC, datetime
 
 import pytest
 
+from algotrading.domain import Side
 from algotrading.execution.gateway import Fill, Order, OrderStatus
 from algotrading.execution.portfolio import Portfolio
-from algotrading.strategies.base import Side
 
 NOW = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 

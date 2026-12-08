@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 
 
 def _atr(bars: Sequence[Bar], period: int) -> float:

@@ -1,0 +1,50 @@
+{
+  "EnsembleStrategy": {
+    "costs": 225.7624,
+    "final_equity": 99708.1131,
+    "net_pnl": -291.8869,
+    "trades": 216
+  },
+  "MLStrategy": {
+    "costs": 0,
+    "final_equity": 99986.7417,
+    "net_pnl": 0,
+    "trades": 0
+  },
+  "Momentum": {
+    "costs": 189.3566,
+    "final_equity": 99774.6181,
+    "net_pnl": -225.3819,
+    "trades": 181
+  },
+  "MovingAverageCrossover": {
+    "costs": 130.6978,
+    "final_equity": 99858.7832,
+    "net_pnl": -141.2168,
+    "trades": 125
+  },
+  "OpeningRangeBreakout": {
+    "costs": 5.28,
+    "final_equity": 99985.9508,
+    "net_pnl": -14.0492,
+    "trades": 5
+  },
+  "RSI2": {
+    "costs": 229.9644,
+    "final_equity": 99684.6954,
+    "net_pnl": -315.3046,
+    "trades": 220
+  },
+  "Supertrend": {
+    "costs": 33.4688,
+    "final_equity": 99958.4903,
+    "net_pnl": -42.772,
+    "trades": 32
+  },
+  "VWAPReversion": {
+    "costs": 61.7911,
+    "final_equity": 100031.1019,
+    "net_pnl": 31.3635,
+    "trades": 59
+  }
+}

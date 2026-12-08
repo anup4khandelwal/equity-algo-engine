@@ -16,7 +16,9 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 from .features import FeatureExtractor
 
 

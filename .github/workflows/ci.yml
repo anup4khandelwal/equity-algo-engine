@@ -43,11 +43,32 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12
       - name: Install dependencies
-        run: uv sync --all-extras --dev
+        run: uv sync --locked --all-extras --dev
       - name: ruff check
         run: uv run ruff check .
       - name: ruff format --check
         run: uv run ruff format --check .
+
+  # ----------------------------------------------------------------------
+  # Mutation testing: would the tests catch a bug in the money-critical code?
+  # Every surviving mutant fails the build (tools/mutate.py, stdlib only).
+  # ----------------------------------------------------------------------
+  mutation:
+    name: Mutation (money-critical modules)
+    runs-on: ubuntu-latest
+    needs: [lint]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install dependencies
+        run: uv sync --locked --all-extras --dev
+      - name: Mutation gate
+        run: uv run python tools/mutate.py --max-survivors 0
 
   # ----------------------------------------------------------------------
   # Tests against a real TimescaleDB + Redis. All Kite/broker calls are
@@ -101,7 +122,7 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12
       - name: Install dependencies
-        run: uv sync --all-extras --dev
+        run: uv sync --locked --all-extras --dev
       - name: Run migrations
         run: uv run alembic upgrade head
       - name: Run tests

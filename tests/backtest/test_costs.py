@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from algotrading.backtest.costs import Product, charges_for_fill
-from algotrading.strategies.base import Side
+from algotrading.costs import Product, charges_for_fill
+from algotrading.domain import Side
 
 
 def test_intraday_buy_charges_breakdown() -> None:

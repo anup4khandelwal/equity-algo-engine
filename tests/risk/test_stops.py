@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from algotrading.domain import Bar, Position, Side
 from algotrading.risk.stops import ProtectiveStops, StopConfig
-from algotrading.strategies.base import Bar, Position, Side
 
 
 def _bar(o, h, low, c) -> Bar:

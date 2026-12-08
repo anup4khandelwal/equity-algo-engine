@@ -17,7 +17,7 @@ from algotrading.backtest.metrics import (
     sortino_ratio,
 )
 from algotrading.backtest.simulator import BacktestResult, Trade
-from algotrading.strategies.base import Side
+from algotrading.domain import Side
 
 
 def test_max_drawdown() -> None:

@@ -16,6 +16,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 import algotrading.strategies as strategies_pkg
+from algotrading.domain import Bar, Signal, SignalType
 from algotrading.strategies import (
     RSI2,
     EnsembleStrategy,
@@ -27,7 +28,7 @@ from algotrading.strategies import (
     Supertrend,
     VWAPReversion,
 )
-from algotrading.strategies.base import Bar, Signal, SignalType, Strategy
+from algotrading.strategies.base import Strategy
 
 TOKEN = 42
 

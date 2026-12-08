@@ -24,7 +24,7 @@ from algotrading.backtest.optimize import walk_forward  # noqa: E402
 from algotrading.backtest.simulator import BacktestConfig  # noqa: E402
 from algotrading.data.db import session_scope  # noqa: E402
 from algotrading.data.repositories import InstrumentRepository, OHLCRepository  # noqa: E402
-from algotrading.strategies.base import Bar  # noqa: E402
+from algotrading.domain import Bar  # noqa: E402
 from algotrading.strategies.orb import OpeningRangeBreakout  # noqa: E402
 
 

@@ -8,68 +8,8 @@ both feed bars to ``on_bar`` and act on the returned :class:`Signal`.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
-from datetime import datetime
-from enum import StrEnum
 
-
-class Side(StrEnum):
-    """Order side."""
-
-    BUY = "BUY"
-    SELL = "SELL"
-
-
-class SignalType(StrEnum):
-    """Whether a signal opens or closes a position."""
-
-    ENTRY = "ENTRY"
-    EXIT = "EXIT"
-
-
-@dataclass(frozen=True)
-class Bar:
-    """A single OHLC bar fed to a strategy."""
-
-    instrument_token: int
-    time: datetime
-    open: float
-    high: float
-    low: float
-    close: float
-    volume: int = 0
-
-
-@dataclass(frozen=True)
-class Signal:
-    """A strategy's intent for a bar.
-
-    ``price`` is the strategy's intended execution price (e.g. a breakout level
-    or a stop/target level). The executor applies slippage on top of it; when
-    ``None`` the executor fills at the bar close.
-    """
-
-    time: datetime
-    instrument_token: int
-    type: SignalType
-    side: Side
-    price: float | None = None
-    reason: str = ""
-
-
-@dataclass
-class Position:
-    """An open position, as seen by a strategy's risk check."""
-
-    direction: Side
-    quantity: int
-    entry_price: float
-    entry_time: datetime
-
-    @property
-    def sign(self) -> int:
-        """+1 for a long position, -1 for a short."""
-        return 1 if self.direction is Side.BUY else -1
+from algotrading.domain import Bar, Position, Signal
 
 
 class Strategy(ABC):

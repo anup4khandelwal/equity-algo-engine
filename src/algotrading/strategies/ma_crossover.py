@@ -6,7 +6,9 @@ below. Positional (holds across days).
 
 from __future__ import annotations
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 from .indicators import sma
 
 

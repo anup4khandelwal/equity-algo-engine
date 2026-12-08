@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 
 @dataclass(frozen=True)

@@ -17,7 +17,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 from algotrading.strategies.features import FEATURE_NAMES, FeatureExtractor
 
 

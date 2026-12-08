@@ -8,7 +8,8 @@ import pytest
 
 from algotrading.backtest.execution_model import ExecutionModel
 from algotrading.backtest.simulator import BacktestConfig, run
-from algotrading.strategies.base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+from algotrading.strategies.base import Strategy
 
 
 # --- the model in isolation ---------------------------------------------------

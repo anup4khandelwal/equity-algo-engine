@@ -6,12 +6,12 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from algotrading.strategies.base import SignalType
+from algotrading.domain import SignalType
 from algotrading.strategies.momentum import Momentum
 
 
 def _bars(closes: list[float]) -> list:
-    from algotrading.strategies.base import Bar
+    from algotrading.domain import Bar
 
     start = datetime(2026, 1, 1)
     return [Bar(1, start + timedelta(days=i), c, c, c, c) for i, c in enumerate(closes)]

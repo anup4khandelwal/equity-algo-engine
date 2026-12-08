@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from algotrading.backtest.costs import charges_for_fill
+from algotrading.costs import charges_for_fill
+from algotrading.domain import Side
 from algotrading.execution.gateway import Order, OrderStatus
 from algotrading.execution.order_manager import OrderManager, OrderState, OrderUpdate
-from algotrading.strategies.base import Side
 
 T0 = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 

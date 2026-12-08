@@ -6,8 +6,8 @@ from datetime import datetime
 
 import pytest
 
+from algotrading.domain import Bar
 from algotrading.risk.sizing import atr_position_size, average_true_range
-from algotrading.strategies.base import Bar
 
 
 def _bar(c: float, h: float, low: float) -> Bar:

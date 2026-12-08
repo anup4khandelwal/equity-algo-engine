@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 
+from algotrading.domain import Position, Side
 from algotrading.execution.portfolio import Portfolio
 from algotrading.execution.reconcile import internal_positions, reconcile
-from algotrading.strategies.base import Position, Side
 
 NOW = datetime(2026, 6, 3, 9, 30, tzinfo=UTC)
 

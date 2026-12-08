@@ -9,10 +9,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from algotrading.backtest.costs import Product
+from algotrading.costs import Product
 from algotrading.data.repositories import FillRepository, fill_to_record
+from algotrading.domain import Side
 from algotrading.execution.gateway import Fill, Order, OrderStatus
-from algotrading.strategies.base import Side
 
 pytestmark = pytest.mark.usefixtures("db_session")
 

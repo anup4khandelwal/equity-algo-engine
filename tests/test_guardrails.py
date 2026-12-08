@@ -77,13 +77,14 @@ def test_live_gateway_place_order_is_only_a_stub() -> None:
 
 
 def test_live_gateway_refuses_every_order_kind() -> None:
+    from algotrading.domain import Side
     from algotrading.execution.gateway import LiveGateway, Order, OrderType
-    from algotrading.strategies.base import Side
 
     now = datetime(2026, 1, 1, tzinfo=UTC)
     for side in Side:
         for kind in OrderType:
-            order = Order(1, side, 1, kind, limit_price=100.0, reference_price=100.0)
+            limit = 100.0 if kind is OrderType.LIMIT else None
+            order = Order(1, side, 1, kind, limit_price=limit, reference_price=100.0)
             with pytest.raises(NotImplementedError):
                 LiveGateway().place_order(order, now=now)
 
@@ -119,7 +120,7 @@ def test_settings_default_to_paper(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_every_backtest_trade_is_net_of_costs() -> None:
     from algotrading.backtest.simulator import run
-    from algotrading.strategies.base import Bar
+    from algotrading.domain import Bar
     from algotrading.strategies.momentum import Momentum
 
     closes = [100 + (i % 7) * 3 - (i % 11) for i in range(200)]
@@ -135,8 +136,8 @@ def test_every_backtest_trade_is_net_of_costs() -> None:
 
 
 def test_paper_fills_always_carry_charges() -> None:
+    from algotrading.domain import Side
     from algotrading.execution.gateway import Order, OrderStatus, PaperGateway
-    from algotrading.strategies.base import Side
 
     fill = PaperGateway().place_order(Order(1, Side.BUY, 10, reference_price=100.0))
     assert fill.status is OrderStatus.FILLED and fill.charges > 0

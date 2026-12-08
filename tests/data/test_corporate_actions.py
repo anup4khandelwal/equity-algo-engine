@@ -11,7 +11,7 @@ from algotrading.data.corporate_actions import (
     bonus_action,
     split_action,
 )
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 
 def _bar(day: int, close: float, volume: int = 1000) -> Bar:

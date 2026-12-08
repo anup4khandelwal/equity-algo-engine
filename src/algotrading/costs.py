@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from algotrading.strategies.base import Side
+from algotrading.domain import Side
 
 
 class Product(StrEnum):
@@ -45,6 +45,11 @@ class CostConfig:
     stamp_delivery_buy: float = 0.00015  # 0.015% on buy turnover
 
 
+DEFAULT_COSTS = CostConfig()
+# Adverse fill slippage used by the simulator and the paper gateway alike.
+DEFAULT_SLIPPAGE_BPS = 1.0  # mutation: policy
+
+
 @dataclass(frozen=True)
 class Charges:
     """Itemised charges for a single fill."""
@@ -66,10 +71,10 @@ def charges_for_fill(
     price: float,
     quantity: int,
     product: Product = Product.INTRADAY,
-    config: CostConfig | None = None,
+    config: CostConfig = DEFAULT_COSTS,
 ) -> Charges:
     """Compute the full charge breakdown for one executed fill."""
-    cfg = config or CostConfig()
+    cfg = config
     turnover = price * quantity
     is_buy = side is Side.BUY
 

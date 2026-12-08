@@ -17,7 +17,8 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import date
 
-from algotrading.strategies.base import Bar, Strategy
+from algotrading.domain import Bar
+from algotrading.strategies.base import Strategy
 
 from .metrics import Metrics, compute_metrics
 from .simulator import BacktestConfig, BacktestResult, Trade, run

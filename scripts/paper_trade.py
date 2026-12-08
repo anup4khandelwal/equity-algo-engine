@@ -2,8 +2,10 @@
 """Run the live paper-trading loop for one instrument (ORB strategy).
 
 Streams the Kite tick feed into the engine, which paper-trades via the
-PaperGateway. No real orders are ever placed. Requires a valid access token
-(run scripts/refresh_token.py first) and a market-data subscription.
+PaperGateway. No real orders are ever placed: ``--live`` with TRADING_MODE=live
+selects LiveGateway, which is still a stub, so the run refuses to start.
+Requires a valid access token (run scripts/refresh_token.py first) and a
+market-data subscription.
 
 Example:
     uv run python scripts/paper_trade.py --exchange NSE --symbol INFY
@@ -26,6 +28,7 @@ from config.settings import get_settings  # noqa: E402
 from algotrading.data.db import session_scope  # noqa: E402
 from algotrading.data.repositories import FillRepository, InstrumentRepository  # noqa: E402
 from algotrading.engine import EngineConfig, PaperTradingEngine  # noqa: E402
+from algotrading.execution.gateway import LiveGateway, select_gateway  # noqa: E402
 from algotrading.live.feed import KiteTickerFeed  # noqa: E402
 from algotrading.strategies.orb import OpeningRangeBreakout  # noqa: E402
 
@@ -36,6 +39,9 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--symbol", required=True)
     parser.add_argument("--or-minutes", type=int, default=15)
     parser.add_argument("--capital", type=float, default=100_000.0)
+    parser.add_argument(
+        "--live", action="store_true", help="real execution; needs TRADING_MODE=live"
+    )
     return parser.parse_args(argv)
 
 
@@ -43,6 +49,15 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     args = _parse_args(argv)
     settings = get_settings()
+
+    gateway = select_gateway(settings.trading_mode, live_requested=args.live)
+    if isinstance(gateway, LiveGateway):
+        print("Live execution is not enabled (LiveGateway is a stub). Refusing.", file=sys.stderr)
+        return 2
+    if args.live:
+        print(
+            f"--live ignored: TRADING_MODE={settings.trading_mode}; paper-trading.", file=sys.stderr
+        )
 
     if settings.kite_access_token is None:
         print("No access token — run scripts/refresh_token.py first.", file=sys.stderr)
@@ -61,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
 
     engine = PaperTradingEngine(
         OpeningRangeBreakout(token, opening_range_minutes=args.or_minutes),
+        gateway=gateway,
         config=EngineConfig(capital=args.capital),
     )
 

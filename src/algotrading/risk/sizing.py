@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 
 def average_true_range(bars: Sequence[Bar], period: int = 14) -> float:

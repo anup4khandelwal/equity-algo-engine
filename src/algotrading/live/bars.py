@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 
-from algotrading.strategies.base import Bar
+from algotrading.domain import Bar
 
 
 @dataclass

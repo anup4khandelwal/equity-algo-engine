@@ -29,8 +29,8 @@ sys.path.insert(0, str(_ROOT))
 
 from algotrading.api.app import create_app  # noqa: E402
 from algotrading.api.service import DashboardState  # noqa: E402
+from algotrading.domain import Bar  # noqa: E402
 from algotrading.engine import EngineConfig, PaperTradingEngine  # noqa: E402
-from algotrading.strategies.base import Bar  # noqa: E402
 from algotrading.strategies.orb import OpeningRangeBreakout  # noqa: E402
 
 

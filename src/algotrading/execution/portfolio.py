@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from algotrading.domain import Position
 from algotrading.execution.gateway import Fill, OrderStatus
-from algotrading.strategies.base import Position, Side
 
 
 @dataclass
@@ -27,8 +27,8 @@ class Portfolio:
 
     def apply_fill(self, fill: Fill) -> None:
         """Update the book from a filled order. Non-fills are ignored."""
-        if fill.status is not OrderStatus.FILLED or fill.quantity == 0:
-            return
+        if fill.status is not OrderStatus.FILLED:
+            return  # Fill guarantees non-fills carry no quantity
 
         self.realized_pnl -= fill.charges
         self.total_charges += fill.charges
@@ -36,22 +36,13 @@ class Portfolio:
         order = fill.order
         token = order.instrument_token
         existing = self.positions.get(token)
-        signed_qty = fill.quantity if order.side is Side.BUY else -fill.quantity
 
         if existing is None:
-            self.positions[token] = Position(
-                direction=order.side,
-                quantity=fill.quantity,
-                entry_price=fill.fill_price,
-                entry_time=fill.time,
-            )
+            self.positions[token] = Position(order.side, fill.quantity, fill.fill_price, fill.time)
             return
 
-        existing_signed = existing.sign * existing.quantity
-        new_signed = existing_signed + signed_qty
-
-        if existing_signed * signed_qty > 0:
-            # Same direction: add to the position, update the average price.
+        if existing.direction is order.side:
+            # Adding to the position: volume-weighted average entry.
             total_qty = existing.quantity + fill.quantity
             existing.entry_price = (
                 existing.entry_price * existing.quantity + fill.fill_price * fill.quantity
@@ -59,22 +50,16 @@ class Portfolio:
             existing.quantity = total_qty
             return
 
-        # Opposite direction: realise P&L on the closed portion.
+        # Opposite side: realise P&L on the closed portion.
         closed = min(existing.quantity, fill.quantity)
         self.realized_pnl += existing.sign * (fill.fill_price - existing.entry_price) * closed
-
-        if new_signed == 0:
-            del self.positions[token]
-        elif existing_signed * new_signed > 0:
-            existing.quantity = abs(new_signed)
-        else:
-            # Flipped past flat: open a fresh position with the remainder.
-            self.positions[token] = Position(
-                direction=order.side,
-                quantity=abs(new_signed),
-                entry_price=fill.fill_price,
-                entry_time=fill.time,
-            )
+        remainder = fill.quantity - existing.quantity
+        if remainder < 0:
+            existing.quantity = -remainder  # partially reduced
+        elif remainder == 0:
+            del self.positions[token]  # flat
+        else:  # flipped past flat: the remainder opens a fresh position
+            self.positions[token] = Position(order.side, remainder, fill.fill_price, fill.time)
 
     def unrealized_pnl(self, prices: dict[int, float]) -> float:
         """Mark open positions to market using ``prices`` (token -> last price)."""

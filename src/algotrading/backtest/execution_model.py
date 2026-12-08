@@ -21,7 +21,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from algotrading.strategies.base import Side
+from algotrading.costs import DEFAULT_SLIPPAGE_BPS
+from algotrading.domain import Side
 
 
 @dataclass(frozen=True)
@@ -29,7 +30,7 @@ class ExecutionModel:
     """Configurable NSE/BSE fill assumptions."""
 
     tick_size: float = 0.05  # NSE equity tick
-    slippage_bps: float = 1.0
+    slippage_bps: float = DEFAULT_SLIPPAGE_BPS
     circuit_pct: float | None = None  # daily price band vs prev close (e.g. 0.10 = 10%)
     max_participation: float | None = None  # cap fill qty to this fraction of bar volume
     fill_at: str = "next_open"  # "next_open" (realistic) or "close"

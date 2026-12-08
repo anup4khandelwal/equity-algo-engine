@@ -23,7 +23,8 @@
         "required_status_checks": [
           {"context": "Secret scan (gitleaks)"},
           {"context": "Lint (ruff)"},
-          {"context": "Tests (pytest)"}
+          {"context": "Tests (pytest)"},
+          {"context": "Mutation (money-critical modules)"}
         ]
       }
     }

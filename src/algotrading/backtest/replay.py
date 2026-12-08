@@ -14,8 +14,8 @@ from __future__ import annotations
 from collections.abc import Iterable
 from typing import Any
 
+from algotrading.domain import Bar, Side
 from algotrading.execution.analytics import event_from_fill, round_trips
-from algotrading.strategies.base import Bar, Side
 
 from .simulator import BacktestResult, Trade
 

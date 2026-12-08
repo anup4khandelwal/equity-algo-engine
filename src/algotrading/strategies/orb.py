@@ -17,7 +17,9 @@ from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 
 
 class OpeningRangeBreakout(Strategy):

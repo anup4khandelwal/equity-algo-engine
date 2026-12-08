@@ -17,10 +17,10 @@ from datetime import time
 class RiskLimits:
     """Configurable risk limits (sensible intraday defaults)."""
 
-    max_open_positions: int = 3
-    daily_loss_limit: float = 5_000.0  # absolute ₹; kill-switch threshold
-    no_new_trades_after: time = time(15, 0)
-    square_off_at: time = time(15, 15)
+    max_open_positions: int = 3  # mutation: policy
+    daily_loss_limit: float = 5_000.0  # mutation: policy — absolute ₹; kill-switch threshold
+    no_new_trades_after: time = time(15, 0)  # mutation: policy
+    square_off_at: time = time(15, 15)  # mutation: policy
 
 
 class RiskManager:

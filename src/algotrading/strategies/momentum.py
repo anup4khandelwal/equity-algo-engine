@@ -13,7 +13,9 @@ supports positional logic today.
 
 from __future__ import annotations
 
-from .base import Bar, Side, Signal, SignalType, Strategy
+from algotrading.domain import Bar, Side, Signal, SignalType
+
+from .base import Strategy
 
 
 class Momentum(Strategy):

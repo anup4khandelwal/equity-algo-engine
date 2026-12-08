@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from algotrading.strategies.base import Bar, Position, Side
+from algotrading.domain import Bar, Position, Side
 
 
 @dataclass(frozen=True)

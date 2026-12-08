@@ -16,11 +16,11 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from algotrading.costs import CostConfig, Product, charges_for_fill
+from algotrading.domain import Bar, Side
 from algotrading.risk.sizing import inverse_vol_weights, return_volatility
-from algotrading.strategies.base import Bar, Side
 from algotrading.strategies.cross_sectional import momentum_scores, select_top
 
-from .costs import CostConfig, Product, charges_for_fill
 from .simulator import BacktestResult, Trade
 
 Panel = Sequence[tuple[datetime, Mapping[int, float]]]
