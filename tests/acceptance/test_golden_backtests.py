@@ -3,7 +3,7 @@
 Any change in trading behaviour shows up as a diff in tests/golden/backtests.json.
 If the change is intended, regenerate and review the diff:
 
-    UPDATE_GOLDEN=1 uv run pytest tests/test_golden_backtests.py
+    UPDATE_GOLDEN=1 uv run pytest tests/acceptance/test_golden_backtests.py
 """
 
 from __future__ import annotations
@@ -13,8 +13,8 @@ import os
 from pathlib import Path
 
 from algotrading.backtest.simulator import BacktestConfig, run
+from tests.acceptance.test_backtest_live_parity import _random_walk
 from tests.strategies.test_strategy_contract import FACTORIES
-from tests.test_backtest_live_parity import _random_walk
 
 GOLDEN = Path(__file__).parent / "golden" / "backtests.json"
 
@@ -39,5 +39,5 @@ def test_backtests_match_golden() -> None:
         GOLDEN.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n")
     assert current == json.loads(GOLDEN.read_text()), (
         "trading behaviour changed; if intended: UPDATE_GOLDEN=1 uv run pytest "
-        "tests/test_golden_backtests.py and review the JSON diff"
+        "tests/acceptance/test_golden_backtests.py and review the JSON diff"
     )

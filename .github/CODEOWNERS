@@ -1,2 +1,12 @@
-# Code ownership. Requests review from the owner on every PR.
-* @anup4khandelwal
+# The files that define what "correct" means. A change here deserves a look at
+# the diff even when every check is green.
+*                           @anup4khandelwal
+/.github/                   @anup4khandelwal
+/.claude/                   @anup4khandelwal
+/scripts/check.sh           @anup4khandelwal
+/tools/mutate.py            @anup4khandelwal
+/pyproject.toml             @anup4khandelwal
+/tests/acceptance/          @anup4khandelwal
+/tests/test_guardrails.py   @anup4khandelwal
+/tests/test_architecture.py @anup4khandelwal
+/tests/conftest.py          @anup4khandelwal

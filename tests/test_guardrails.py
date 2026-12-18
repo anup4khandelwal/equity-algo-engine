@@ -235,6 +235,34 @@ def test_branch_ruleset_requires_every_ci_job() -> None:
     assert required == jobs, f"ruleset {required} != CI jobs {jobs}"
 
 
+def test_one_definition_of_done() -> None:
+    """The Stop hook and humans run the same scripts/check.sh, so "done" can't drift."""
+    check = (ROOT / "scripts" / "check.sh").read_text()
+    for step in (
+        "ruff check",
+        "ruff format --check",
+        "pytest",
+        "tools/mutate.py",
+        "alembic upgrade",
+    ):
+        assert step in check, f"scripts/check.sh no longer runs {step}"
+    hook = (ROOT / ".claude" / "hooks" / "on-stop.sh").read_text()
+    assert "scripts/check.sh" in hook and "exit 2" in hook
+
+
+def test_agent_cannot_read_secrets_or_edit_its_own_checks() -> None:
+    import json
+
+    deny = set(json.loads((ROOT / ".claude" / "settings.json").read_text())["permissions"]["deny"])
+    for rule in (
+        "Read(/.env)",
+        "Read(/secrets/**)",
+        "Edit(/.claude/hooks/**)",
+        "Edit(/scripts/check.sh)",
+    ):
+        assert rule in deny, f".claude/settings.json must deny {rule}"
+
+
 def test_dashboard_api_is_read_only() -> None:
     from algotrading.api.app import create_app
     from algotrading.api.service import DashboardState
