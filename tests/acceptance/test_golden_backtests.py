@@ -1,6 +1,6 @@
 """Golden test: per-strategy backtest results on fixed data.
 
-Any change in trading behaviour shows up as a diff in tests/golden/backtests.json.
+Any change in trading behaviour shows up as a diff in tests/acceptance/golden/backtests.json.
 If the change is intended, regenerate and review the diff:
 
     UPDATE_GOLDEN=1 uv run pytest tests/acceptance/test_golden_backtests.py
